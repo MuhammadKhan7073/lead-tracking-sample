@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lead tracking sample: form and phone clicks, each counted once</title>
+<link rel="stylesheet" href="style.css">
+<script src="tracking.js"></script>
+</head>
+<body>
+<p class="note">Sample by Digitalizers. This is not a real company, the form sends nothing.</p>
+<header>
+  <strong>Harbor Street Plumbing</strong>
+  <a class="call" href="tel:+12025550142" data-place="header">Call (202) 555-0142</a>
+</header>
+<main>
+  <section class="intro">
+    <h1>Water where it should not be?</h1>
+    <p>Tell us what is leaking. A plumber calls you back the same day.</p>
+    <p>Rather talk now? <a href="tel:+12025550142" data-place="text">(202) 555-0142</a></p>
+  </section>
+  <form id="lead" novalidate>
+    <label>Name <input name="name" autocomplete="off" required></label>
+    <label>Phone <input name="phone" type="tel" autocomplete="off" required></label>
+    <label>What is wrong?
+      <select name="job" required>
+        <option value="">Choose one</option>
+        <option value="leak">A leak</option>
+        <option value="drain">A blocked drain</option>
+        <option value="heater">No hot water</option>
+      </select>
+    </label>
+    <button>Ask for a call back</button>
+    <p id="msg" role="status"></p>
+  </form>
+  <section class="log">
+    <h2>What tracking receives</h2>
+    <p>Try to break it: send the form empty, press the button many times, tap the phone number twice.</p>
+    <table><thead><tr><th>Time</th><th>Event</th><th>Details</th></tr></thead><tbody id="rows"><tr class="none"><td colspan="3">Nothing yet. Opening the page is not a lead.</td></tr></tbody></table>
+    <p class="small">Name and phone number never appear here, because Google Analytics does not allow personal data.</p>
+  </section>
+</main>
+<script src="page.js"></script>
+</body>
+</html>
